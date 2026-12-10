@@ -47,7 +47,7 @@ def test_stratum_matching_selects_the_right_rows():
     assert m["mia_advantage_outlier_basediff"] == abs(_auc(forget[fo], holdout[ho]) - 0.5)
     assert (m["n_forget_outlier_basediff"], m["n_holdout_outlier_basediff"]) == (2, 2)
     assert (m["n_forget_typical_basediff"], m["n_holdout_typical_basediff"]) == (3, 2)
-    # legacy compares against all holdout records, as in the submitted version
+    # legacy compares outlier forget records against all holdout records (no holdout strata)
     assert m["mia_auc_outlier_legacy"] == m["mia_auc_outlier"] == _auc(forget[fo], holdout)
     assert m["mia_auc_typical_legacy"] == m["mia_auc_typical"]
     assert m["n_holdout_outlier_legacy"] == 4

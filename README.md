@@ -23,6 +23,7 @@ src/unlearning/  the package: config, seed, data, unlearn, attacks,
 scripts/         run_experiment.py, make_paper_figures.py, verify_gpu.py
 notebooks/       Colab/Kaggle notebooks for a single run and the model sweep
 tests/           unit tests (no GPU needed)
+docs/            analysis plan
 figures/         generated figures
 ```
 
@@ -88,6 +89,8 @@ the sweep CSV with `make fed-figures` (or `python scripts/make_fed_figures.py
 
 ## Notes
 
+- The hypotheses, metrics and analysis were fixed before the main runs; see the
+  [analysis plan](docs/analysis_plan.md).
 - Runs are config-driven; the resolved config is saved next to the results, and
   `set_seed` fixes the Python, NumPy, and PyTorch RNGs.
 - The models are small (82M–355M parameters) so the sweep fits a free Colab or

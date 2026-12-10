@@ -274,7 +274,8 @@ def client_gradient_ascent(model, dataset, cfg: ExperimentConfig, device: str, c
     `client_unlearn_epochs` epochs at `unlearn.learning_rate`, batch
     `unlearn.batch_size`, AdamW, fp16 AMP as configured; after every step
     the parameters are projected onto the L2 ball of radius `rho` around
-    `center` (θ_pre), after Halimi et al.
+    `center` (θ_pre), adapted from Halimi et al. (who centre the ball on the
+    average of the other clients' models; here it is centred on θ_pre).
     """
     model.to(device).train()
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.unlearn.learning_rate)
